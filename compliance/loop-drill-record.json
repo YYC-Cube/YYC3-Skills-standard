@@ -1,0 +1,35 @@
+{
+  "drill_date": "2026-08-20T12:07:11",
+  "scenario": "S-04-002 抽检发现异常用例 B2 失败（规则集为空未拒收）",
+  "steps": [
+    {
+      "step": "①开单",
+      "within": "24h",
+      "role": "宗师(值班)",
+      "artifact": "fix-tickets/FT-202608-001.json",
+      "ok": true
+    },
+    {
+      "step": "②修复",
+      "within": "48h",
+      "role": "守护(Owner)",
+      "artifact": "修复单 fix 字段+audit exit=0",
+      "ok": true
+    },
+    {
+      "step": "③复检",
+      "within": "即时",
+      "role": "宗师(双人原则)",
+      "artifact": "修复单 recheck 字段",
+      "ok": true
+    },
+    {
+      "step": "④台账",
+      "within": "即时",
+      "role": "天枢",
+      "artifact": "compliance-master-ledger.json",
+      "ok": true
+    }
+  ],
+  "verdict": "PASS — 四步闭环无歧义、时限/角色/产出物齐备"
+}

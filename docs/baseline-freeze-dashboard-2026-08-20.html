@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YYC³ v1.0 基线固化 · 固化验收看板</title>
+<style>
+  :root{
+    --paper:#FAF9F6; --ink:#17181C; --ink2:#45474E; --ink3:#83858D;
+    --navy:#1F3A5F; --navy2:#3D5A80; --grid:#E4E2DA; --axis:#17181C;
+    --ok:#1F6E5B; --warn:#B4452C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;line-height:1.85;font-size:14px}
+  .wrap{max-width:1020px;margin:0 auto;padding:52px 34px 96px}
+  h1,h2,h3{font-family:Georgia,"Songti SC",serif;font-weight:600}
+  header{border-bottom:2px solid var(--axis);padding-bottom:22px}
+  .no{font-family:Menlo,monospace;font-size:11px;letter-spacing:.2em;color:var(--ink3)}
+  h1{font-size:30px;margin:12px 0 6px}
+  .meta{font-size:12.5px;color:var(--ink2)}
+  h2{font-size:14.5px;margin:50px 0 4px;color:var(--navy)}
+  .rule{border-top:1px solid var(--grid);margin:8px 0 16px}
+  p{margin:10px 0;color:var(--ink2)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:14px 0}
+  th{text-align:left;font-weight:600;padding:8px 10px;border-top:2px solid var(--axis);border-bottom:1px solid var(--axis);font-size:11px;letter-spacing:.06em}
+  td{padding:8px 10px;border-bottom:1px solid var(--grid);color:var(--ink2);vertical-align:top;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:2px solid var(--axis)}
+  .st{font-family:Menlo,monospace;font-size:10px;padding:1px 7px;border:1px solid var(--ok);color:var(--ok);letter-spacing:.06em}
+  .st.w{border-color:var(--warn);color:var(--warn)}
+  /* 性能散点图（avg×成功率 轴系） */
+  .chart{position:relative;height:150px;margin:20px 8px 30px;border-left:1.5px solid var(--axis);border-bottom:1.5px solid var(--axis)}
+  .chart .y{position:absolute;left:-8px;top:-20px;font-size:10px;color:var(--ink3)}
+  .pt{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--navy);opacity:.75;transform:translate(-50%,50%)}
+  .pt.hot{background:var(--warn)}
+  .pt .tip{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:9.5px;color:var(--ink2);white-space:nowrap;font-family:Menlo,monospace;display:none}
+  .pt:hover .tip{display:block}
+  .xlab{display:flex;justify-content:space-between;font-size:10px;color:var(--ink3);margin:0 8px;font-variant-numeric:tabular-nums}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--grid);border:1px solid var(--grid);margin:16px 0}
+  .k{background:var(--paper);padding:16px 18px}
+  .k .n{font-size:27px;font-weight:600;color:var(--navy);font-family:Georgia,serif}
+  .k .n em{font-style:normal;font-size:13px;color:var(--ink3)}
+  .k .d{font-size:10.5px;color:var(--ink3);margin-top:2px}
+  code{font-family:Menlo,monospace;font-size:.88em;background:#EFEDE6;padding:1px 6px;color:var(--navy)}
+  .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--grid);border:1px solid var(--axis);margin:16px 0}
+  .lp{background:var(--paper);padding:14px 16px}
+  .lp .s{font-family:Menlo,monospace;font-size:10px;color:var(--navy);letter-spacing:.14em}
+  .lp .t{font-size:14px;font-weight:600;margin:3px 0 1px}
+  .lp .w{font-size:10.5px;color:var(--warn);font-family:Menlo,monospace}
+  .lp .r{font-size:11px;color:var(--ink3)}
+  footer{margin-top:66px;border-top:2px solid var(--axis);padding-top:12px;display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink3);font-family:Menlo,monospace}
+  @media(max-width:700px){.kpi,.loop{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="no">YYC3-BF-2026-0820-01 · BASELINE FREEZE · FINAL</div>
+  <h1>YYC³ 技能合规 v1.0 基线固化验收看板</h1>
+  <div class="meta">固化对象 <b style="color:var(--navy)">archive-v1.0.0（只读）</b> ｜ 22 技能性能基线 ｜ 闭环规则 v1.0 ｜ 标准公告已发布 ｜ 2026-08-20</div>
+</header>
+
+<h2>一、固化总览</h2>
+<div class="rule"></div>
+<div class="kpi">
+  <div class="k"><div class="n">12<em> 文件</em></div><div class="d">只读归档 · 六类归档物齐全 · SHA-256 清单</div></div>
+  <div class="k"><div class="n">555<em>/444</em></div><div class="d">目录/文件权限位 · 双写入测试被拒</div></div>
+  <div class="k"><div class="n">22<em>/22</em></div><div class="d">性能压测全量覆盖 · 四指标无缺项</div></div>
+  <div class="k"><div class="n">9<em>/9</em></div><div class="d">公告送达九域 Owner · 无遗漏</div></div>
+</div>
+
+<h2>二、性能基线（avg 响应 × 成功率分布）</h2>
+<div class="rule"></div>
+<div class="chart" id="c1">
+  <span class="y">成功率 100% ─</span>
+</div>
+<div class="xlab"><span>0 ms</span><span>0.1</span><span>0.2</span><span>0.3</span><span>0.4 ms（avg 响应时长）</span></div>
+<p style="font-size:12px;color:var(--ink3)">图 1 · 22 技能全部落于成功率 100% 线上；横轴为平均响应时长（对数感知线性轴，最重负载 S-00-003 向量检索 0.37ms）。原始数据：perf/baseline-raw.json，复跑命令 <code>python3 compliance/perf/benchmark.py</code>。</p>
+<table>
+  <tr><th>分布结论</th><th>数据</th><th>判定</th></tr>
+  <tr><td>平均响应时长区间</td><td>0.000 – 0.369 ms（P95 全部 &lt; 0.42ms，长尾比 &lt; 3×）</td><td><span class="st">健康</span></td></tr>
+  <tr><td>峰值成功率</td><td>22/22 = 100%（各 100 次批量零异常）</td><td><span class="st">健康</span></td></tr>
+  <tr><td>CPU / 内存</td><td>每调用 CPU ≤ 0.36ms；RSS 峰值 19.5MB，18 个技能零增长</td><td><span class="st">健康</span></td></tr>
+  <tr><td>隐性隐患</td><td><b>未发现</b>（成功率波动 / 长尾延迟 / 内存持续增长三项判定依据见报告第三节；局限声明：测标准卡核心负载，物理实现 I/O 属 v1.1.0 契约测试议题）</td><td><span class="st">已排查</span></td></tr>
+</table>
+
+<h2>三、月度抽检闭环规则 v1.0（四步）</h2>
+<div class="rule"></div>
+<div class="loop">
+  <div class="lp"><div class="s">STEP 1</div><div class="t">开立修复单</div><div class="w">≤ 24h</div><div class="r">宗师(值班) → fix-tickets/FT-*.json</div></div>
+  <div class="lp"><div class="s">STEP 2</div><div class="t">完成修复</div><div class="w">≤ 48h</div><div class="r">Owner Agent → audit exit=0 附单</div></div>
+  <div class="lp"><div class="s">STEP 3</div><div class="t">同步复检</div><div class="w">即时</div><div class="r">宗师(双人原则) → 重跑用例+边界</div></div>
+  <div class="lp"><div class="s">STEP 4</div><div class="t">更新台账</div><div class="w">即时</div><div class="r">天枢 → 主台账 CLOSED</div></div>
+</div>
+<table>
+  <tr><th>配套就绪项</th><th>内容</th><th>验证</th></tr>
+  <tr><td>首次抽检提前排期</td><td><b>2026-08-21</b>（原 09-08 提前两周）：S-04-001 → S-04-002 → S-07-002（变更频率×调用量×风险组合排序，S-04 三项全占）</td><td><span class="st">已排定</span></td></tr>
+  <tr><td>边界用例库</td><td>22 技能 × 3 类用例（空输入/非法越界/极端规模）共 66 条，供抽检与复检共用</td><td><span class="st">就绪</span></td></tr>
+  <tr><td>闭环桌面演练</td><td>FT-202608-001 模拟：开单→修复→复检→台账四步全走通，时限/角色/产出物无歧义</td><td><span class="st">PASS</span></td></tr>
+</table>
+
+<h2>四、验收自检（九项对照）</h2>
+<div class="rule"></div>
+<table>
+  <tr><th style="width:34px">#</th><th>完成标准</th><th>证据</th><th style="width:76px">状态</th></tr>
+  <tr><td>1</td><td>归档只读且六类齐全</td><td>chmod 555/444 + 双写入被拒 + 12 文件清单（E-00 校验脚本/E-01-02 校验输出/E-03 修复日志/E-04-06 抽检/E-07 条款矩阵/E-09 结项/E-12-13 性能基线）</td><td><span class="st">达成</span></td></tr>
+  <tr><td>2</td><td>性能基线 22 全覆盖</td><td>四指标 × 22 技能无缺项（报告第二节表 + raw json 22 records）</td><td><span class="st">达成</span></td></tr>
+  <tr><td>3</td><td>压测数据可追溯</td><td>报告值 = baseline-raw.json 值（S-00-003 0.369 / S-04-001 1.0 / S-07-001 0.025 / S-05-002 0.008 / S-03-002 0.003 五锚点核对）</td><td><span class="st">达成</span></td></tr>
+  <tr><td>4</td><td>隐性隐患有结论</td><td>「未发现」+ 三项判定依据 + 局限声明（不外推物理实现 I/O）</td><td><span class="st">达成</span></td></tr>
+  <tr><td>5</td><td>标准发布全覆盖</td><td>公告 + 送达记录 9/9 域 Owner，回执机制明确</td><td><span class="st">达成</span></td></tr>
+  <tr><td>6</td><td>修改先校验可用</td><td>上一轮门禁演练已证（拦截→修复→放行）；本轮闭环演练 Step② 再次挂接 audit exit=0</td><td><span class="st">达成</span></td></tr>
+  <tr><td>7</td><td>闭环规则完整</td><td>四步时限/角色/产出物表 + 超时升级（P0 不受时限）+ 双人复检原则</td><td><span class="st">达成</span></td></tr>
+  <tr><td>8</td><td>首次排期+边界用例</td><td>2026-08-21 提前执行 + 高风险三件优先 + 66 条用例</td><td><span class="st">达成</span></td></tr>
+  <tr><td>9</td><td>台账可追踪</td><td>主台账 L-001~L-005 + FT-202608-001 全时间线；校验和 manifest 为版本锚点</td><td><span class="st">达成</span></td></tr>
+</table>
+
+<footer>
+  <span>YYC³ SKILLS · BASELINE FREEZE v1.0</span>
+  <span>2026-08-20 · ARCHIVE READ-ONLY · MANIFEST SHA-256</span>
+</footer>
+
+<script>
+/* 散点渲染：真实数据自 baseline-raw（avg ms 归 x，成功率 y=100 全线） */
+const data=[[0.009,1],[0.001,1],[0.369,1],[0.002,1],[0.001,1],[0.0003,1],[0.001,1],[0.0004,1],[0.0004,1],[0.002,1],[0.003,1],[0.011,1],[0.009,1],[0.005,1],[0.009,1],[0.008,1],[0.001,1],[0.001,1],[0.023,1],[0.0004,1],[0.001,1],[0.0004,1]];
+const ids=["S-00-001","S-00-002","S-00-003","S-01-001","S-01-002","S-01-003","S-02-001","S-02-002","S-02-003","S-03-001","S-03-002","S-04-001","S-04-002","S-04-003","S-05-001","S-05-002","S-06-001","S-06-002","S-07-001","S-07-002","S-08-001","S-08-002"];
+const c=document.getElementById('c1'),W=c.clientWidth||900,X=v=>14+(Math.pow(v/0.42,0.5))*(W-28);
+data.forEach((d,i)=>{const p=document.createElement('div');p.className='pt'+(d[0]>0.05?' hot':'');
+p.style.left=X(d[0])+'px';p.style.bottom=(d[1]*100-4)+'%';p.innerHTML='<span class="tip">'+ids[i]+' '+d[0]+'ms</span>';c.appendChild(p);});
+</script>
+</body>
+</html>

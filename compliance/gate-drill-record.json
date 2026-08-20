@@ -1,0 +1,27 @@
+{
+  "drill_date": "2026-08-20T11:43:36",
+  "target": "S-05-002",
+  "steps": [
+    {
+      "step": 1,
+      "action": "删除「边界与限制」章节（模拟不合格变更）",
+      "result": "done"
+    },
+    {
+      "step": 2,
+      "action": "运行校验（前置门禁）",
+      "result": "BLOCKED",
+      "detail": {
+        "C3.4b": [
+          "缺「边界与限制」章节"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "action": "还原修改后复检",
+      "result": "PASS(放行提交)"
+    }
+  ],
+  "drill_verdict": "PASS — 门禁真实生效（拦截→修复→放行闭环）"
+}

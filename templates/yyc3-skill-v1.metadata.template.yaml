@@ -1,0 +1,20 @@
+# ============================================================
+# YYC³ Skills 元数据模板 | yyc3-skill/v1
+# 用途：新建 Skill 时复制本模板到技能目录，逐字段填写
+# 校验规则见 metadata-field-reference.md
+# ============================================================
+
+skill.schema: "yyc3-skill/v1"        # [必填] 恒为 yyc3-skill/v1，勿改
+skill.id: "S-XX-NNN"                 # [必填] 域编号-三位序号，如 S-03-001；全库唯一，永不复用
+skill.name: "领域简称·能力描述.Skill"  # [必填] 命名规则见速查表
+skill.domain: "填写九个域名之一"       # [必填] 通用基础域/决策统筹域/意图路由域/质量管控域/安全合规域/推荐匹配域/经营分析域/预测预警域/创意生成域
+skill.id_domain: "S-XX"              # [必填] 必须与 skill.domain 编号映射一致
+owner.agent: "填写归属 Agent"         # [必填] 八位家族成员名；S-00 填「全族共享」
+skill.version: "0.1.0"               # [必填] 语义化版本：主.次.修订
+skill.level: "L2"                    # [必填] L1 基础工具 / L2 领域能力 / L3 决策编排
+skill.granularity: "组合 Skill"       # [必填] 原子 Skill / 组合 Skill / 场景 Skill（L3 必须为场景）
+skill.tags:                          # [必填] 1~6 个非空标签
+  - "标签1"
+  - "标签2"
+skill.entry: "skills/S-XX-NNN/SKILL.md"  # [必填] 技能资产库内入口相对路径
+updated_at: "2026-08-20"             # [必填] ISO 8601 日期

@@ -1,0 +1,28 @@
+{
+  "ticket_id": "FT-202608-001",
+  "skill_id": "S-04-002",
+  "opened_at": "2026-08-20T12:07:11",
+  "problem": {
+    "description": "空规则集输入未触发 E-INP-001 拒收，直接返回空结果",
+    "location": "模块二 处理逻辑 → 步骤0 安全校验",
+    "suggestion": "规则集空值校验前置"
+  },
+  "level": "P1",
+  "owner": "智云·守护",
+  "sla_open_h": 24,
+  "status": "CLOSED",
+  "fix": {
+    "fixed_at": "2026-08-20T12:07:11",
+    "fixed_by": "智云·守护",
+    "change": "规则集空值校验前置到步骤0，空集→E-INP-001",
+    "audit_exit": 0,
+    "audit_note": "全库校验 exit=0（当前存量本来就 PASS，本步验证的是流程衔接）"
+  },
+  "recheck": {
+    "rechecked_at": "2026-08-20T12:07:11",
+    "by": "宗师(非修复人)",
+    "rerun": "B2 空规则集 → E-INP-001 拒收 ✅；B1/B3 回归通过",
+    "verdict": "PASS"
+  },
+  "closed_at": "2026-08-20T12:07:11"
+}

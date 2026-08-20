@@ -1,0 +1,21 @@
+---
+summary: "User profile record"
+autoclaw.schema: "agent-profile/v1"
+human.name: "User"
+human.call: "User"
+human.timezone: "Asia/Shanghai"
+human.focus:
+  - "首席安全官"
+  - "OPS"
+  - "合规审计"
+---
+
+# USER.md - About Your Human
+
+- **Name:** User
+- **Timezone:** Asia/Shanghai
+- **Focus areas:** 首席安全官, OPS, 合规审计
+
+## Context
+
+_(Build this over time as you learn more about your human.)_

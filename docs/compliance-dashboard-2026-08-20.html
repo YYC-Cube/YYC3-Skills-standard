@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YYC³ 技能库 · 达标落地验收看板</title>
+<style>
+  :root{
+    --ink:#111; --ink2:#444; --ink3:#888; --line:#d8d8d8; --line2:#222;
+    --paper:#fff; --panel:#f5f5f3; --accent:#D4370E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB",system-ui,sans-serif;line-height:1.8}
+  .wrap{max-width:1060px;margin:0 auto;padding:56px 32px 96px}
+  /* 瑞士网格：严格 12 列基线 */
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:0}
+  header{border-bottom:3px solid var(--line2);padding-bottom:28px;margin-bottom:0}
+  .kicker{grid-column:1/8;font-size:11px;letter-spacing:.34em;color:var(--ink3)}
+  h1{grid-column:1/9;font-size:clamp(30px,4.6vw,46px);font-weight:700;letter-spacing:-.01em;margin-top:14px;line-height:1.2}
+  .stamp{grid-column:10/13;align-self:end;text-align:right;font-size:11px;color:var(--ink3);line-height:1.7}
+  .stamp b{color:var(--accent);font-weight:700;font-size:13px}
+  h2{font-size:12px;letter-spacing:.3em;font-weight:700;margin:56px 0 18px;padding-bottom:8px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between}
+  h2 span{color:var(--ink3);font-weight:400;letter-spacing:.1em}
+  /* 指标块：数字网格 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);border-right:none}
+  .stat{border-right:1px solid var(--line2);padding:22px 20px 18px}
+  .stat .n{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+  .stat .n em{font-style:normal;font-size:16px;color:var(--ink3);font-weight:400}
+  .stat .d{font-size:11.5px;color:var(--ink3);margin-top:10px;letter-spacing:.05em}
+  .ok{color:var(--accent)}
+  /* 表格：细线+粗顶线 */
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  th{text-align:left;padding:9px 10px;border-top:2px solid var(--line2);border-bottom:1px solid var(--line2);font-size:10.5px;letter-spacing:.14em;color:var(--ink2);font-weight:700}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;font-variant-numeric:tabular-nums}
+  td b{color:var(--ink);font-weight:600}
+  .pass{display:inline-block;font-size:10px;letter-spacing:.1em;color:#fff;background:var(--ink);padding:1px 8px;font-weight:700}
+  .pass.red{background:var(--accent)}
+  /* 九域矩阵 */
+  .dom9{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line2)}
+  .dom{background:var(--paper);padding:18px 18px 14px;position:relative}
+  .dom .id{font-size:10px;letter-spacing:.22em;color:var(--accent);font-weight:700}
+  .dom .nm{font-size:16px;font-weight:700;margin:2px 0 1px}
+  .dom .ag{font-size:11px;color:var(--ink3)}
+  .dom .sk{font-size:11px;color:var(--ink2);margin-top:8px;line-height:1.65}
+  .dom .sk code{font-family:"SF Mono",Menlo,monospace;font-size:10px}
+  /* 闭环时间线 */
+  .loops{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line2);margin-top:6px}
+  .loop{background:var(--panel);padding:16px 18px}
+  .loop .t{font-size:10px;letter-spacing:.2em;color:var(--ink3)}
+  .loop .v{font-size:26px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .loop .v.bad{color:var(--ink3);text-decoration:line-through}
+  .loop .d{font-size:11.5px;color:var(--ink2)}
+  /* 抽检 */
+  .samp{border-left:3px solid var(--line2);padding:10px 0 10px 18px;margin:10px 0}
+  .samp .h{font-size:12.5px;font-weight:700}
+  .samp .h span{color:var(--accent);font-size:10px;letter-spacing:.14em;margin-left:8px}
+  .samp p{font-size:12px;color:var(--ink2);margin-top:2px}
+  code{font-family:"SF Mono",Menlo,monospace;font-size:.9em;background:var(--panel);padding:1px 5px}
+  .footnote{margin-top:64px;border-top:3px solid var(--line2);padding-top:14px;display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.dom9,.loops{grid-template-columns:1fr}.stamp{grid-column:1/13;text-align:left;margin-top:10px}h1{grid-column:1/13}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="grid">
+  <div class="kicker">YYC³ SKILLS · COMPLIANCE DASHBOARD</div>
+  <h1>标准设计规范<br>真实达标落地验收看板</h1>
+  <div class="stamp">审计日期 <b>2026-08-20</b><br>校验器 audit_skills.py · 抽检 sampling_test.py<br>全部证据留档 <b>compliance/</b></div>
+</header>
+
+<h2>01 · 总体指标 <span>TOTALS</span></h2>
+<div class="stats">
+  <div class="stat"><div class="n">22</div><div class="d">技能单元 · 九域全覆盖</div></div>
+  <div class="stat"><div class="n ok">198<em>/198</em></div><div class="d">条款检查通过 · 0 遗留</div></div>
+  <div class="stat"><div class="n ok">5<em>/5</em></div><div class="d">真实调用抽检 · 23% 抽样比</div></div>
+  <div class="stat"><div class="n">3<em>轮</em></div><div class="d">审计闭环 · 132→4→0</div></div>
+</div>
+
+<h2>02 · 九域技能矩阵 <span>DOMAIN MATRIX</span></h2>
+<div class="dom9">
+  <div class="dom"><div class="id">S-00</div><div class="nm">通用基础域</div><div class="ag">全族共享</div><div class="sk"><code>S-00-001</code> 文档解析转换<br><code>S-00-002</code> 结构化记忆存取<br><code>S-00-003</code> 通用向量检索</div></div>
+  <div class="dom"><div class="id">S-01</div><div class="nm">决策统筹域</div><div class="ag">元启·天枢</div><div class="sk"><code>S-01-001</code> 多方案决策评估<br><code>S-01-002</code> 跨Agent任务编排 ·L3<br><code>S-01-003</code> 冲突仲裁</div></div>
+  <div class="dom"><div class="id">S-02</div><div class="nm">意图路由域</div><div class="ag">言启·千行</div><div class="sk"><code>S-02-001</code> 意图识别与分类<br><code>S-02-002</code> 需求结构化转译<br><code>S-02-003</code> Agent 智能路由</div></div>
+  <div class="dom"><div class="id">S-03</div><div class="nm">质量管控域</div><div class="ag">格物·宗师</div><div class="sk"><code>S-03-001</code> 代码质量评测<br><code>S-03-002</code> 交付物回归验收</div></div>
+  <div class="dom"><div class="id">S-04</div><div class="nm">安全合规域</div><div class="ag">智云·守护</div><div class="sk"><code>S-04-001</code> 内容合规扫描<br><code>S-04-002</code> 数据脱敏处理<br><code>S-04-003</code> 异常行为检测</div></div>
+  <div class="dom"><div class="id">S-05</div><div class="nm">推荐匹配域</div><div class="ag">千里·伯乐</div><div class="sk"><code>S-05-001</code> 人才匹配推荐<br><code>S-05-002</code> 工具选型推荐</div></div>
+  <div class="dom"><div class="id">S-06</div><div class="nm">经营分析域</div><div class="ag">语枢·万物</div><div class="sk"><code>S-06-001</code> 证券行情分析<br><code>S-06-002</code> 市场竞品分析</div></div>
+  <div class="dom"><div class="id">S-07</div><div class="nm">预测预警域</div><div class="ag">预见·先知</div><div class="sk"><code>S-07-001</code> 业务趋势预测<br><code>S-07-002</code> 风险预警</div></div>
+  <div class="dom"><div class="id">S-08</div><div class="nm">创意生成域</div><div class="ag">创想·灵韵</div><div class="sk"><code>S-08-001</code> 品牌文案创作<br><code>S-08-002</code> 方案框架设计</div></div>
+</div>
+
+<h2>03 · 不达标修复闭环 <span>CLOSURE LOOP</span></h2>
+<div class="loops">
+  <div class="loop"><div class="t">ROUND 1 · 首审</div><div class="v bad">132</div><div class="d">其中 22 项为校验器命名正则误报，110 项真实缺口（示例/边界/维护章节、异常三类标注）</div></div>
+  <div class="loop"><div class="t">ROUND 2 · 批量修复</div><div class="v bad">4</div><div class="d">batch_fix.py 补齐 22 文件三章节；剩 3 文件风格关键词缺失</div></div>
+  <div class="loop"><div class="t">ROUND 3 · 终审</div><div class="v ok">0</div><div class="d">精准修复后复检 198/198 全过，台账零未闭环项</div></div>
+</div>
+
+<h2>04 · 真实调用抽检 <span>SAMPLING 5/22 ≈ 23%</span></h2>
+<div class="samp"><div class="h">S-01-001 多方案决策评估 <span>PASS</span></div><p>输入：CI 门禁策略 3 方案×4 维度权重 → 输出：加权评分矩阵 + ranking + 推荐结论；权重归一校验通过</p></div>
+<div class="samp"><div class="h">S-02-002 需求结构化转译 <span>PASS</span></div><p>输入：口语需求 + 4 字段 schema → 输出：结构化对象 + missing_fields=[budget] + 澄清问题；零编造</p></div>
+<div class="samp"><div class="h">S-03-001 代码质量评测 <span>PASS</span></div><p>输入：2 项命中的代码问题 → 输出：三元组 problems[]（描述/位置/建议齐备）+ gate=PASS（P0=0）</p></div>
+<div class="samp"><div class="h">S-04-002 数据脱敏处理 <span>PASS</span></div><p>输入：手机号+身份证记录 → 输出：mask+hash 脱敏结果；残留检测 PASS，漏脱=0</p></div>
+<div class="samp"><div class="h">S-07-001 业务趋势预测 <span>PASS</span></div><p>输入：12 期序列 + 6 期窗口 → 输出：基线假设清单 + 点估/置信区间 + 三情景；样本量校验通过</p></div>
+
+<h2>05 · 验收清单 <span>ACCEPTANCE</span></h2>
+<table>
+  <tr><th style="width:30%">完成标准</th><th>证据</th><th style="width:14%">状态</th></tr>
+  <tr><td><b>规范条款全覆盖</b></td><td>clause-coverage-matrix.md：20 组条款→落地物→证据三列对照；九域代表反向抽查 9/9</td><td><span class="pass red">已达成</span></td></tr>
+  <tr><td><b>技能结构统一达标</b></td><td>audit_skills.py 9 条款自动检查（元数据/四模块/安全首节点/信封/异常/命名/文档/门禁/风格）198/198</td><td><span class="pass red">已达成</span></td></tr>
+  <tr><td><b>合规台账可追踪</b></td><td>compliance-ledger.md（逐技能×逐条款）+ audit-result.json（机器可读）+ fix-closure-log.md（三轮闭环）</td><td><span class="pass red">已达成</span></td></tr>
+  <tr><td><b>真实调用抽检通过</b></td><td>sampling-records.json：5/22 真实执行，输入输出留档，5/5 PASS</td><td><span class="pass red">已达成</span></td></tr>
+  <tr><td><b>不达标项全部闭环</b></td><td>132→4→0 三轮记录完整；复检命令可重跑验证（python3 compliance/audit_skills.py）</td><td><span class="pass red">已达成</span></td></tr>
+  <tr><td><b>交接文档齐全可用</b></td><td>MAINTENANCE.md（结构/校验/新增/修改/FAQ）+ skills/INDEX.md 总索引</td><td><span class="pass red">已达成</span></td></tr>
+  <tr><td><b>最终验收清单确认</b></td><td>本看板 05 节即验收清单；请逐项核对后确认</td><td><span class="pass">待确认</span></td></tr>
+</table>
+
+<div class="footnote">
+  <span>YYC³ SKILLS LIBRARY · COMPLIANCE VERIFIED</span>
+  <span>规范 v1.0.0 · 台账 v1.1.0 · 2026-08-20</span>
+</div>
+
+</div>
+</body>
+</html>

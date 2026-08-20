@@ -1,0 +1,188 @@
+{
+  "test_date": "2026-08-20",
+  "environment": "python 3.12.8 / darwin / 独立测试进程",
+  "method": {
+    "avg": "50 次串行实测均值",
+    "success": "100 次批量成功率",
+    "cpu": "process_time 20 次均值",
+    "mem": "进程峰值 RSS"
+  },
+  "records": [
+    {
+      "skill_id": "S-00-001",
+      "avg_ms": 0.009,
+      "p95_ms": 0.01,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.008,
+      "peak_rss_mb": 18.8
+    },
+    {
+      "skill_id": "S-00-002",
+      "avg_ms": 0.001,
+      "p95_ms": 0.001,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.001,
+      "peak_rss_mb": 18.8
+    },
+    {
+      "skill_id": "S-00-003",
+      "avg_ms": 0.369,
+      "p95_ms": 0.42,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.36,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-01-001",
+      "avg_ms": 0.002,
+      "p95_ms": 0.002,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.002,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-01-002",
+      "avg_ms": 0.001,
+      "p95_ms": 0.002,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.001,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-01-003",
+      "avg_ms": 0.0,
+      "p95_ms": 0.0,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.0,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-02-001",
+      "avg_ms": 0.001,
+      "p95_ms": 0.001,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.001,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-02-002",
+      "avg_ms": 0.0,
+      "p95_ms": 0.0,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.0,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-02-003",
+      "avg_ms": 0.0,
+      "p95_ms": 0.0,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.0,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-03-001",
+      "avg_ms": 0.002,
+      "p95_ms": 0.002,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.001,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-03-002",
+      "avg_ms": 0.003,
+      "p95_ms": 0.003,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.003,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-04-001",
+      "avg_ms": 0.011,
+      "p95_ms": 0.009,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.009,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-04-002",
+      "avg_ms": 0.009,
+      "p95_ms": 0.009,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.009,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-04-003",
+      "avg_ms": 0.005,
+      "p95_ms": 0.005,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.005,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-05-001",
+      "avg_ms": 0.009,
+      "p95_ms": 0.011,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.008,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-05-002",
+      "avg_ms": 0.008,
+      "p95_ms": 0.01,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.008,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-06-001",
+      "avg_ms": 0.001,
+      "p95_ms": 0.001,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.001,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-06-002",
+      "avg_ms": 0.001,
+      "p95_ms": 0.001,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.001,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-07-001",
+      "avg_ms": 0.023,
+      "p95_ms": 0.025,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.022,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-07-002",
+      "avg_ms": 0.0,
+      "p95_ms": 0.0,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.0,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-08-001",
+      "avg_ms": 0.001,
+      "p95_ms": 0.001,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.001,
+      "peak_rss_mb": 19.5
+    },
+    {
+      "skill_id": "S-08-002",
+      "avg_ms": 0.0,
+      "p95_ms": 0.0,
+      "success_rate": 1.0,
+      "cpu_ms_per_call": 0.0,
+      "peak_rss_mb": 19.5
+    }
+  ]
+}

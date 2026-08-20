@@ -1,0 +1,12 @@
+0aa21d7997c4719dfbeddde4152a4571a4d473f71d2644fb9a57e0f935272e52  E-00-audit_skills.py
+6daa89d5248e56fb0d48413f7f0cbcdd3b81c78167d1d3bd959ce3d6ecd11ad8  E-01-audit-result.json
+87f2bb75dc307b22c2dabcd227695de5bf72f9918850a3911f29158fdd2a186c  E-02-compliance-ledger.md
+12872cc27c6eb04bff3ca1daa75f80fcdcffaec4d569abf9a344c3d97cb2933d  E-03-fix-closure-log.md
+c5badaa3af3c727b75a198b7c169c24f6f44686d4a11b9e0f201634e96a6c0fc  E-04-sampling-records.json
+7b79821e49a46c7f16f342df15f98824a802e5e52d5d187094632c273f353181  E-05-audit-v2-replay.json
+825343e21fd23e68ebf99ca5c0059f395a3d45e7c6dc521f72ee3267bc4c0ffd  E-06-gate-drill-record.json
+b3ec673def8687afa9641ddc0e9e8e9d942f2f2460018b4001a00e0ef863dfec  E-07-clause-coverage-matrix.md
+4712c24bb9ebc59b96ace2a3ed8949f2922614ecaaaee42cb50559a0c7086eef  E-09-final-acceptance-report.md
+845ad65a6163f0acb8e5babc6cefdb2bf6d03a7cf56dc12a7646ec61669f28eb  E-11-v110-research-charter.md
+62ca407a5aa3b69f7098cd7f1250705c5de1ab6758d53c5585387658dbf116ee  E-12-perf-baseline-raw.json
+0ced1d5b3705990b54b17bca62967f4174c88431bf7f69cd77c935f529ca5039  E-13-perf-baseline-report.md

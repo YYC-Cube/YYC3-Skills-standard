@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YYC³ Skills 标准设计规范 · v1.0.0</title>
+<style>
+  :root{
+    --paper:#faf9f7; --ink:#1a1a18; --ink-2:#6b6b66; --ink-3:#a8a8a0;
+    --accent:#1f4d3a; --hair:#e4e2dc; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.9;letter-spacing:.01em}
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px}
+
+  /* ---- hero: 大留白 + 微妙字重对比 ---- */
+  header{padding:140px 0 100px;text-align:left}
+  .kicker{font-size:12px;letter-spacing:.42em;color:var(--ink-3);text-transform:uppercase;margin-bottom:28px;font-weight:500}
+  h1{font-size:clamp(38px,6vw,58px);font-weight:300;letter-spacing:.02em;line-height:1.25;color:var(--ink)}
+  h1 b{font-weight:600;color:var(--accent)}
+  .lede{margin-top:36px;font-size:17px;color:var(--ink-2);font-weight:300;max-width:560px;line-height:2}
+  .meta-line{margin-top:56px;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:13px;color:var(--ink-3)}
+  .meta-line span b{color:var(--ink-2);font-weight:500}
+
+  /* ---- section: 呼吸感分节 ---- */
+  section{padding:88px 0;border-top:1px solid var(--hair)}
+  h2{font-size:13px;letter-spacing:.32em;color:var(--accent);font-weight:600;margin-bottom:48px}
+  h3{font-size:20px;font-weight:500;margin:40px 0 14px;color:var(--ink)}
+  p{margin:14px 0;color:var(--ink-2);font-weight:300;font-size:15.5px}
+  p b,li b{font-weight:500;color:var(--ink)}
+
+  /* ---- metrics: 数字即语言 ---- */
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:36px 0}
+  .metric{background:var(--card);padding:30px 24px}
+  .metric .num{font-size:38px;font-weight:250;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+  .metric .num em{font-style:normal;font-size:15px;color:var(--ink-3);font-weight:300}
+  .metric .lbl{font-size:12.5px;color:var(--ink-3);margin-top:10px;letter-spacing:.06em}
+
+  /* ---- table: 细线表格 ---- */
+  table{width:100%;border-collapse:collapse;margin:28px 0;font-size:13.5px;background:var(--card)}
+  th{text-align:left;padding:12px 14px;font-weight:500;color:var(--ink-3);font-size:12px;letter-spacing:.14em;border-bottom:1px solid var(--ink)}
+  td{padding:13px 14px;border-bottom:1px solid var(--hair);color:var(--ink-2);font-weight:300;vertical-align:top}
+  tr:hover td{background:rgba(31,77,58,.025)}
+  td b{color:var(--ink);font-weight:500}
+
+  /* ---- domain grid: 九域矩阵 ---- */
+  .domains{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin:32px 0}
+  .domain{background:var(--card);padding:26px 24px 22px}
+  .domain .id{font-size:11px;letter-spacing:.22em;color:var(--accent);font-weight:600}
+  .domain .nm{font-size:17px;font-weight:500;margin:8px 0 2px}
+  .domain .ow{font-size:12.5px;color:var(--ink-3);margin-bottom:12px}
+  .domain .cap{font-size:12.5px;color:var(--ink-2);font-weight:300;line-height:1.7}
+  .domain .cnt{margin-top:14px;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em}
+
+  /* ---- flow: 发布流水线 ---- */
+  .flow{display:flex;align-items:stretch;gap:0;margin:36px 0;flex-wrap:wrap}
+  .fstep{flex:1;min-width:130px;padding:22px 18px;border:1px solid var(--hair);background:var(--card);position:relative}
+  .fstep + .fstep{border-left:none}
+  .fstep .no{font-size:11px;color:var(--ink-3);letter-spacing:.2em}
+  .fstep .nm{font-size:15px;font-weight:500;margin:6px 0 4px}
+  .fstep .who{font-size:11.5px;color:var(--accent);margin-bottom:8px}
+  .fstep .out{font-size:12px;color:var(--ink-2);font-weight:300;line-height:1.6}
+
+  /* ---- gate: 门禁指标 ---- */
+  .gate{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hair);border:1px solid var(--hair);margin:32px 0}
+  @media(max-width:640px){.gate{grid-template-columns:1fr}}
+  .gcell{background:var(--card);padding:24px}
+  .gcell .lv{font-size:11px;letter-spacing:.2em;color:var(--ink-3)}
+  .gcell .th{font-size:30px;font-weight:250;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+  .gcell .th em{font-style:normal;font-size:13px;color:var(--ink-3)}
+  .gcell .how{font-size:12.5px;color:var(--ink-2);font-weight:300}
+
+  /* ---- files: 交付清单 ---- */
+  .files{border:1px solid var(--hair);background:var(--card)}
+  .file{display:flex;justify-content:space-between;align-items:baseline;padding:15px 22px;border-bottom:1px solid var(--hair);gap:16px;flex-wrap:wrap}
+  .file:last-child{border-bottom:none}
+  .file .path{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink)}
+  .file .desc{font-size:12.5px;color:var(--ink-3);font-weight:300;text-align:right}
+  .file .ok{color:var(--accent);font-size:11px;letter-spacing:.1em;white-space:nowrap}
+
+  blockquote{margin:32px 0;padding:4px 0 4px 28px;border-left:1px solid var(--accent);font-size:15.5px;color:var(--ink-2);font-weight:300}
+  blockquote b{color:var(--ink);font-weight:500}
+  ul{margin:14px 0;padding-left:22px}
+  li{margin:7px 0;color:var(--ink-2);font-weight:300;font-size:15px}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:rgba(31,77,58,.06);padding:2px 7px;border-radius:3px;color:var(--accent)}
+
+  footer{padding:80px 0 120px;border-top:1px solid var(--hair);text-align:center}
+  footer .mark{font-size:12px;letter-spacing:.4em;color:var(--ink-3)}
+  footer p{margin-top:18px;font-size:12.5px;color:var(--ink-3)}
+
+  @media(max-width:640px){
+    header{padding:80px 0 60px}
+    section{padding:56px 0}
+    .flow{flex-direction:column}
+    .fstep + .fstep{border-left:1px solid var(--hair);border-top:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">YYC³ · Skills Standard · yyc3-skill/v1</div>
+    <h1>技能资产从定义到退役的<br><b>完整闭环标准</b></h1>
+    <p class="lede">支撑家族 8 大 AI coworker 能力复用、标准化交付、可量化迭代的核心技能资产体系——Agent 从「人设定义」走向「能力落地」的中间层标准。</p>
+    <div class="meta-line">
+      <span>版本 <b>v1.0.0</b></span>
+      <span>发布 <b>2026-08-20</b></span>
+      <span>状态 <b>正式发布</b></span>
+      <span>维护 <b>元启·天枢 / 格物·宗师</b></span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>01 · 交付规模</h2>
+    <div class="metrics">
+      <div class="metric"><div class="num">6<em> 章</em></div><div class="lbl">标准正文 + 4 附录</div></div>
+      <div class="metric"><div class="num">12<em> 字段</em></div><div class="lbl">元数据 Schema 全校验</div></div>
+      <div class="metric"><div class="num">22<em> 张</em></div><div class="lbl">首批 Skill 定义卡片</div></div>
+      <div class="metric"><div class="num">22/22<em> PASS</em></div><div class="lbl">卡片元数据批量校验</div></div>
+      <div class="metric"><div class="num">1<em> 例</em></div><div class="lbl">S-03-001 全流程演练</div></div>
+    </div>
+    <p>一人开发、全族复用；一次构建、持续迭代。质量、安全、效率是家族能力的默认属性——由量化门禁保证，而非口头承诺。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>02 · 三维分类 × 九大职能域</h2>
+    <p>「职能域 + 能力层级 + 复用粒度」三维坐标是技能资产库的检索主键；九域与家族成员一一对应，S-00 公共底座全族共享。</p>
+    <div class="domains">
+      <div class="domain"><div class="id">S-00</div><div class="nm">通用基础域</div><div class="ow">全族共享</div><div class="cap">文档处理 · 数据读写 · 日志上报 · 向量检索</div><div class="cnt">首批 3 张 · L1 原子层</div></div>
+      <div class="domain"><div class="id">S-01</div><div class="nm">决策统筹域</div><div class="ow">元启·天枢</div><div class="cap">方案生成 · 加权评分 · 冲突仲裁 · 全局调度</div><div class="cnt">首批 3 张 · 含 1 张 L3</div></div>
+      <div class="domain"><div class="id">S-02</div><div class="nm">意图路由域</div><div class="ow">言启·千行</div><div class="cap">意图识别 · 需求转译 · Agent 路由 · 歧义澄清</div><div class="cnt">首批 3 张</div></div>
+      <div class="domain"><div class="id">S-03</div><div class="nm">质量管控域</div><div class="ow">格物·宗师</div><div class="cap">标准校验 · 质量评测 · 回归验收 · 三元组输出</div><div class="cnt">首批 2 张 · ⭐演练件</div></div>
+      <div class="domain"><div class="id">S-04</div><div class="nm">安全合规域</div><div class="ow">智云·守护</div><div class="cap">合规审计 · 数据脱敏 · 异常检测 · 30s 告警</div><div class="cnt">首批 3 张 · 红线 12 条</div></div>
+      <div class="domain"><div class="id">S-05</div><div class="nm">推荐匹配域</div><div class="ow">千里·伯乐</div><div class="cap">画像构建 · 资源匹配 · 理由链推荐</div><div class="cnt">首批 2 张</div></div>
+      <div class="domain"><div class="id">S-06</div><div class="nm">经营分析域</div><div class="ow">语枢·万物</div><div class="cap">数据洞察 · 经营月报 · 竞品分析 · 来源必注</div><div class="cnt">首批 2 张</div></div>
+      <div class="domain"><div class="id">S-07</div><div class="nm">预测预警域</div><div class="ow">预见·先知</div><div class="cap">趋势预测 · 风险预警 · 置信区间</div><div class="cnt">首批 2 张</div></div>
+      <div class="domain"><div class="id">S-08</div><div class="nm">创意生成域</div><div class="ow">创想·灵韵</div><div class="cap">内容创作 · 方案设计 · 奢侈极简审美</div><div class="cnt">首批 2 张</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>03 · 准入与发布流水线</h2>
+    <p>五阶段硬流程，每阶段有明确的责任方、进入条件与退出条件；P0 问题在任何阶段不可豁免。</p>
+    <div class="flow">
+      <div class="fstep"><div class="no">STAGE 1</div><div class="nm">开发</div><div class="who">开发者</div><div class="out">四模块齐备<br>元数据校验通过</div></div>
+      <div class="fstep"><div class="no">STAGE 2</div><div class="nm">安全审计</div><div class="who">智云·守护</div><div class="out">红线 12 条扫描<br>P0 清零</div></div>
+      <div class="fstep"><div class="no">STAGE 3</div><div class="nm">质量评测</div><div class="who">格物·宗师</div><div class="out">三级评测<br>三元组报告</div></div>
+      <div class="fstep"><div class="no">STAGE 4</div><div class="nm">灰度发布</div><div class="who">元启·天枢</div><div class="out">≥7 天或 ≥100 次<br>无 P0/P1 新增</div></div>
+      <div class="fstep"><div class="no">STAGE 5</div><div class="nm">正式发布</div><div class="who">元启·天枢</div><div class="out">台账登记<br>全族可用</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>04 · 质量门禁</h2>
+    <p>未达阈值不得进入灰度发布；每项指标附评测方法与判定口径，无悬空指标。</p>
+    <div class="gate">
+      <div class="gcell"><div class="lv">L1 基础工具层</div><div class="th">≥ 99<em>%</em></div><div class="how">自动化测试通过率<br>单元评测批量回放，≥200 用例</div></div>
+      <div class="gcell"><div class="lv">L2 领域能力层</div><div class="th">≥ 95<em>% · ≥ 90%</em></div><div class="how">核心场景准确率 · 人设匹配度<br>≥50 标注样本 + 双人盲评 rubric</div></div>
+      <div class="gcell"><div class="lv">L3 决策编排层</div><div class="th">≥ 90<em>%</em></div><div class="how">端到端交付合格率<br>≥10 场景完整走查</div></div>
+      <div class="gcell"><div class="lv">全层级</div><div class="th">P0 = 0</div><div class="how">高危质量问题清零<br>智云·守护安全扫描</div></div>
+    </div>
+    <blockquote>评测输出严格遵循「问题描述 → 位置定位 → 修复建议」三元组格式——没有定位的问题描述不进入报告。</blockquote>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>05 · 验证记录</h2>
+    <table>
+      <tr><th>验证项</th><th>结果</th><th>证据</th></tr>
+      <tr><td>元数据模板可解析</td><td><b>PASS</b></td><td>validate_metadata.py 正向用例 exit=0</td></tr>
+      <tr><td>校验器拦截能力</td><td><b>PASS（4 错全拦）</b></td><td>反向用例：域不一致/版本格式/层级组合/空标签</td></tr>
+      <tr><td>卡片集元数据批量校验</td><td><b>22/22 PASS</b></td><td>批量脚本提取 yaml 块逐张校验 exit=0</td></tr>
+      <tr><td>示例 Skill 全流程演练</td><td><b>PASS</b></td><td>S-03-001：元数据→四模块→评测→门禁走通</td></tr>
+      <tr><td>P1 事实错误修复</td><td><b>已清</b></td><td>卡片统计表 25→22 修正（与实测一致）</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>06 · 文件清单</h2>
+    <div class="files">
+      <div class="file"><span class="path">yyc3-skills-spec-v1.0.md</span><span class="ok">主文档 · 6 章 + 4 附录</span><span class="desc">规范正文，交叉引用齐备</span></div>
+      <div class="file"><span class="path">templates/yyc3-skill-v1.metadata.template.yaml</span><span class="ok">模板</span><span class="desc">元数据空白模板，逐字段注释</span></div>
+      <div class="file"><span class="path">templates/yyc3-skill-v1.example.yaml</span><span class="ok">示例 · 已过校验</span><span class="desc">S-03-001 填写示例</span></div>
+      <div class="file"><span class="path">templates/metadata-field-reference.md</span><span class="ok">校验说明</span><span class="desc">12 字段规则 + 法定取值域</span></div>
+      <div class="file"><span class="path">templates/skill-design-template.md</span><span class="ok">模板</span><span class="desc">四模块空白模板 + 8 Agent 风格约束清单</span></div>
+      <div class="file"><span class="path">governance/evaluation-gate-package.md</span><span class="ok">治理</span><span class="desc">三级评测 + P0/P1/P2 判定 + 三元组模板</span></div>
+      <div class="file"><span class="path">governance/release-process-and-ledgers.md</span><span class="ok">治理</span><span class="desc">发布流程图 + 4 类台账 + 红线 12 条</span></div>
+      <div class="file"><span class="path">governance/naming-version-cheatsheet.md</span><span class="ok">速查</span><span class="desc">命名规则 + 版本判定决策树</span></div>
+      <div class="file"><span class="path">cards/skill-cards-S00-S08.md</span><span class="ok">22 张卡片 · 22/22 PASS</span><span class="desc">九域首批 Skill 定义卡片集</span></div>
+      <div class="file"><span class="path">walkthrough/skill-walkthrough-S-03-001.md</span><span class="ok">演练记录</span><span class="desc">全流程走通验证 + 反向用例</span></div>
+      <div class="file"><span class="path">walkthrough/validate_metadata.py</span><span class="ok">可执行</span><span class="desc">元数据校验器，双向验证通过</span></div>
+      <div class="file"><span class="path">walkthrough/bad-metadata.yaml</span><span class="ok">反向用例</span><span class="desc">4 处故意错误，校验器全拦</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">YYC³ SKILLS STANDARD</div>
+    <p>v1.0.0 · 2026-08-20 · 规范修订需走 5.1 流程并在治理台账留痕</p>
+  </div>
+</footer>
+
+</body>
+</html>

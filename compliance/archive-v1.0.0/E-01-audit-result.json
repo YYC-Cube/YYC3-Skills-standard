@@ -1,0 +1,25 @@
+{
+  "schema": "yyc3-audit/v2",
+  "audit_date": "2026-08-20T11:43:36",
+  "skills_audited": 22,
+  "clauses_per_skill": 11,
+  "clause_ids": [
+    "C3.1",
+    "C3.2",
+    "C3.2.2",
+    "C3.2.3",
+    "C3.2.4",
+    "C3.3",
+    "C3.4a",
+    "C3.4b",
+    "C3.4c",
+    "C4.5",
+    "C6"
+  ],
+  "total_checks": 242,
+  "passed": 242,
+  "failed": 0,
+  "failing_skills": {},
+  "all_pass": true,
+  "changelog_v2": "四类共性问题前置化（C3.4a/b/c + C3.2.4 显式归类）+ 命名正则v2"
+}

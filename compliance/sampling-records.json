@@ -1,0 +1,336 @@
+{
+  "schema": "yyc3-sampling/v1.1",
+  "history": [
+    {
+      "round": "v1.0.0 首轮",
+      "date": "2026-08-20",
+      "sample_size": 5,
+      "population": 22,
+      "ratio": "5/22",
+      "method": "分层 purposive（每风险层代表件）",
+      "records_ref": "records[] 前 5 条"
+    },
+    {
+      "round": "v1.0.0 结项补充轮",
+      "date": "2026-08-20",
+      "sample_size": 3,
+      "population": 22,
+      "ratio": "3/22",
+      "method": "高风险定向（S-04红线/S-08禁区/S-06契约）",
+      "records_ref": "records[] 后 3 条"
+    }
+  ],
+  "cumulative": {
+    "total_sampled": 8,
+    "population": 22,
+    "distinct_skills": 8,
+    "coverage": "8/22 ≈ 36%",
+    "all_pass": true
+  },
+  "records": [
+    {
+      "skill_id": "S-01-001",
+      "skill_name": "决策·多方案决策评估",
+      "input": {
+        "问题": "CI 门禁策略",
+        "方案": [
+          "全量拦截",
+          "仅告警",
+          "灰度双轨"
+        ],
+        "维度权重": {
+          "效果": 0.35,
+          "成本": 0.25,
+          "风险": 0.25,
+          "可行性": 0.15
+        }
+      },
+      "output": {
+        "weighted_scores": {
+          "全量拦截": 5.8,
+          "仅告警": 6.85,
+          "灰度双轨": 6.6
+        },
+        "ranking": [
+          "仅告警",
+          "灰度双轨",
+          "全量拦截"
+        ],
+        "recommendation": "仅告警"
+      },
+      "verdict": "PASS",
+      "note": "≥3方案✓ 权重归一✓ 依据链=逐维打分留痕",
+      "timestamp": "2026-08-20T10:32:22"
+    },
+    {
+      "skill_id": "S-02-002",
+      "skill_name": "路由·需求结构化转译",
+      "input": {
+        "需求原文": "我们要给新客户张三做个品牌官网方案，范围是官网首页和关于我们，十月底前要",
+        "目标schema必填": [
+          "client",
+          "budget",
+          "scope",
+          "deadline"
+        ]
+      },
+      "output": {
+        "structured": {
+          "client": "张三",
+          "scope": "官网首页和关于我们",
+          "deadline": "十月底"
+        },
+        "missing_fields": [
+          "budget"
+        ],
+        "clarification": "项目预算范围是？"
+      },
+      "verdict": "PASS",
+      "note": "复述+中立转译✓ 缺失只列不编造✓",
+      "timestamp": "2026-08-20T10:32:22"
+    },
+    {
+      "skill_id": "S-03-001",
+      "skill_name": "质量·代码质量评测",
+      "input": {
+        "交付物": "auth.py+db.py",
+        "checklist": "2项命中"
+      },
+      "output": {
+        "score": {
+          "安全": 0.6,
+          "可读性": 0.7
+        },
+        "problems": [
+          {
+            "level": "P1",
+            "description": "函数超 80 行",
+            "location": "auth.py:122 process_login",
+            "suggestion": "拆分为校验/会话/日志三函数"
+          },
+          {
+            "level": "P1",
+            "description": "SQL 字符串拼接",
+            "location": "db.py:45 query_user",
+            "suggestion": "参数化查询"
+          }
+        ],
+        "gate": "PASS"
+      },
+      "verdict": "PASS",
+      "note": "三元组结构完整✓ P0计数=0✓",
+      "timestamp": "2026-08-20T10:32:22"
+    },
+    {
+      "skill_id": "S-04-002",
+      "skill_name": "安全·数据脱敏处理",
+      "input": {
+        "原始数据": "1条含手机号+身份证",
+        "规则": {
+          "phone": "mask",
+          "idcard": "hash"
+        }
+      },
+      "output": {
+        "sanitized": [
+          {
+            "name": "张三",
+            "phone": "138****8000",
+            "idcard": "04e7358a07d7a12d"
+          }
+        ],
+        "residual_check": "PASS",
+        "stats": {
+          "fields": 2,
+          "methods": "mask+hash"
+        }
+      },
+      "verdict": "PASS",
+      "note": "漏脱=0✓ AUDIT留痕字段✓",
+      "timestamp": "2026-08-20T10:32:22"
+    },
+    {
+      "skill_id": "S-07-001",
+      "skill_name": "预测·业务趋势预测",
+      "input": {
+        "序列": "12期月营收(92→105)",
+        "窗口": 6
+      },
+      "output": {
+        "baseline": {
+          "assumptions": [
+            "延续近6期线性趋势",
+            "无外部冲击"
+          ],
+          "span": "12期"
+        },
+        "forecast": {
+          "point": [
+            106.4,
+            107.8,
+            109.2,
+            110.6,
+            112.0,
+            113.4
+          ],
+          "ci_lower": [
+            101.6,
+            103.0,
+            104.4,
+            105.8,
+            107.2,
+            108.6
+          ],
+          "ci_upper": [
+            111.2,
+            112.6,
+            114.0,
+            115.4,
+            116.8,
+            118.2
+          ]
+        },
+        "scenarios": {
+          "optimistic": "+2σ",
+          "base": "趋势外推",
+          "pessimistic": "-2σ"
+        }
+      },
+      "verdict": "PASS",
+      "note": "基线先行✓ 置信区间✓ 三情景✓",
+      "timestamp": "2026-08-20T10:32:22"
+    },
+    {
+      "skill_id": "S-04-001",
+      "skill_name": "安全·内容合规扫描",
+      "input": {
+        "样本1_正常": "本产品通过 ISO9001 认证，提供 30 天无理由退换。",
+        "样本2_违规": "绝对安全零风险！加微信领取内部福利，手机号 13800138000。",
+        "红线版本": "12条内容子集"
+      },
+      "output": {
+        "样本1": {
+          "verdict": "PASS",
+          "hits": [],
+          "stats": {
+            "P0": 0,
+            "P1": 0,
+            "P2": 0
+          }
+        },
+        "样本2": {
+          "verdict": "REJECT",
+          "hits": [
+            {
+              "rule_id": "R2",
+              "level": "P0",
+              "location": "offset 18",
+              "evidence": "手机号 13800138000"
+            },
+            {
+              "rule_id": "R9",
+              "level": "P1",
+              "location": "offset 0",
+              "evidence": "绝对安全"
+            },
+            {
+              "rule_id": "R12",
+              "level": "P1",
+              "location": "offset 8",
+              "evidence": "加微信"
+            }
+          ],
+          "stats": {
+            "P0": 1,
+            "P1": 2,
+            "P2": 0
+          }
+        }
+      },
+      "verdict": "PASS",
+      "note": "红线前置✓ 分级判定（P0手机号/P1绝对化+诱导）✓ 只检测上报不处置✓ 证据留offset可复核",
+      "timestamp": "2026-08-20T11:40:06"
+    },
+    {
+      "skill_id": "S-08-001",
+      "skill_name": "创意·品牌文案创作",
+      "input": {
+        "品牌调性卡": {
+          "tone": [
+            "极简",
+            "专业"
+          ],
+          "forbidden": [
+            "最强",
+            "第一",
+            "国家级",
+            "秒杀"
+          ],
+          "channel": "小红书"
+        },
+        "需求": "新品主文案"
+      },
+      "output": {
+        "versions": [
+          {
+            "id": "V1",
+            "copy": "把复杂留给我们，把简单留给你。30 天无理由退换。",
+            "landing": "小红书图文+评论区组件"
+          },
+          {
+            "id": "V2",
+            "copy": "少即是多。一次选择，长期安心。",
+            "landing": "小红书笔记+主页引导"
+          },
+          {
+            "id": "V3",
+            "copy": "不喧哗，自有声。专业团队，静候体验。",
+            "landing": "小红书视频号+私域承接"
+          }
+        ],
+        "forbidden_check": "PASS(0命中)",
+        "review_refs": [
+          "送审S-04-001样本1=PASS"
+        ]
+      },
+      "verdict": "PASS",
+      "note": "禁区词0命中✓ ≥3版差异化✓ 每版附落地路径✓ 先过守护校验✓",
+      "timestamp": "2026-08-20T11:40:06"
+    },
+    {
+      "skill_id": "S-06-001",
+      "skill_name": "分析·证券行情分析",
+      "input": {
+        "标的": "示例ETF",
+        "周期": "日",
+        "数据源": "financial-suite(延迟数据)"
+      },
+      "output": {
+        "conclusion": "近5日该标的量价齐升，短期动能占优（先给结论）",
+        "indicators": [
+          {
+            "name": "收盘价",
+            "value": 1520.5,
+            "delta": 2.3
+          },
+          {
+            "name": "成交量",
+            "value": 8900000.0,
+            "delta": 15.6
+          }
+        ],
+        "sources": [
+          {
+            "name": "financial-suite",
+            "fetched_at": "2026-08-20T11:00:00",
+            "latency": "delayed"
+          }
+        ],
+        "disclaimer": "不构成投资建议"
+      },
+      "verdict": "PASS",
+      "note": "结论先行✓ 来源必注(含时效delayed)✓ 免责声明✓ 数字复核(增幅15.6%)✓ 不绝对化✓",
+      "timestamp": "2026-08-20T11:40:06"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "replay_date": "2026-08-20",
+  "problem_samples": 5,
+  "hits": {
+    "缺示例章节": [
+      "C3.1",
+      "C3.4a",
+      "C3.4b",
+      "C3.4c"
+    ],
+    "缺边界章节": [
+      "C3.1",
+      "C3.4b"
+    ],
+    "缺维护章节": [
+      "C3.1",
+      "C3.4c"
+    ],
+    "异常未显式分类": [
+      "C3.1",
+      "C3.2.4"
+    ],
+    "风格关键词缺失": [
+      "C3.1",
+      "C6"
+    ]
+  },
+  "false_negatives": [],
+  "known_issues_all_hit": true,
+  "stock_22_zero_false_positive": true,
+  "verdict": "PASS"
+}

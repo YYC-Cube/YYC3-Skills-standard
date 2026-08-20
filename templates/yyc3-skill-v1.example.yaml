@@ -1,0 +1,19 @@
+# 元数据填写示例：格物·宗师 · 代码质量评测 Skill
+# 本示例已通过 yyc3-skill/v1 字段完整性校验（见 walkthrough/validate_metadata.py 演练记录）
+
+skill.schema: "yyc3-skill/v1"
+skill.id: "S-03-001"
+skill.name: "质量·代码质量评测.Skill"
+skill.domain: "质量管控域"
+skill.id_domain: "S-03"
+owner.agent: "格物·宗师"
+skill.version: "1.0.0"
+skill.level: "L2"
+skill.granularity: "组合 Skill"
+skill.tags:
+  - "代码审查"
+  - "质量评分"
+  - "checklist"
+  - "三元组输出"
+skill.entry: "skills/S-03-001/SKILL.md"
+updated_at: "2026-08-20"

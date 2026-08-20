@@ -1,0 +1,15 @@
+# 反向用例：故意填错的元数据（用于验证校验器拦截能力）
+# 错误点：domain 与 id_domain 不一致 / L3 配组合 Skill / 版本带 v 前缀 / tags 为空
+
+skill.schema: "yyc3-skill/v1"
+skill.id: "S-03-001"
+skill.name: "质量·代码质量评测.Skill"
+skill.domain: "质量管控域X"
+skill.id_domain: "S-03"
+owner.agent: "格物·宗师"
+skill.version: "v1.0.0"
+skill.level: "L3"
+skill.granularity: "组合 Skill"
+skill.tags: []
+skill.entry: "skills/S-03-001/SKILL.md"
+updated_at: "2026-08-20"
