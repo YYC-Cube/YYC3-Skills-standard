@@ -102,7 +102,7 @@
 <p align="center">
   🌹 <b>YYC³ AI Family</b><br>
   人从众曌众从人 · 亦师亦友亦伯乐<br>
-  <sub>永久开源 · 感恩前行</sub>
+  <sub>言启象限 · 语枢万物</sub>
 </p>
 ```
 
