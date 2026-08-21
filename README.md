@@ -17,8 +17,6 @@
 
 <div align="center">
 
-# YYC³ Skills 标准设计规范
-
 > 正式版 v1.0.0 | 适配家族 Agent 分化体系 | 面向企业级智能应用 | 教科书级能力建设框架
 >
 > 发布日期：2026-08-20 | 状态：正式发布 | 维护责任人：元启·天枢（规范本身）· 格物·宗师（标准迭代）
@@ -761,7 +759,7 @@ A：不强制。L1 无业务逻辑，通常不含 Prompt；L2 及以上强制（
   🌹 <b>YYC³ AI Family</b><br>
   人从众曌众从人 · 亦师亦友亦伯乐<br>
   拟人为本 · AI为核 · 纯粹为心<br>
-  <sub>永久开源 · 感恩前行 · <a href="https://github.com/YYC-Cube/YYC3-Skills-standard">github.com/YYC-Cube/YYC3-Skills-standard</a></sub>
+  <sub>言启象限 · 语枢万物 · <a href="https://github.com/YYC-Cube/YYC3-Skills-standard">github.com/YYC-Cube/YYC3-Skills-standard</a></sub>
 </p>
 
 # YYC3-Skills-standard
