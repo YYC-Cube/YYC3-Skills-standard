@@ -1,4 +1,28 @@
 {
-  "mcpServers": {},
+  "$schema": "https://mcporter.dev/config.schema.json",
+  "mcpServers": {
+    "yyc3-skill-hub": {
+      "command": "python",
+      "args": ["/Users/yanyu/YYC-Cube/YYC3-Skills-standard/mcp/yyc3_skill_hub.py"],
+      "env": {
+        "YYC3_AGENT_ID": "bole",
+        "YYC3_AGENT_NAME": "千里·伯乐",
+        "YYC3_DOMAIN": "S-05",
+        "YYC3_LOG_LEVEL": "AUDIT",
+        "YYC3_CONTRACT_REF": "mcp/yyc3-mcp-contracts.md"
+      },
+      "x-yyc3-contract": {
+        "agent": "千里·伯乐",
+        "domain": "S-05",
+        "role": "推荐匹配 MCP（画像/理由链）",
+        "tools": [
+          {"name": "build_profile", "risk_level": "medium", "confirm_required": "auto"},
+          {"name": "match_recommend", "risk_level": "medium", "confirm_required": "auto"},
+          {"name": "evaluate_match", "risk_level": "low", "confirm_required": "auto"}
+        ],
+        "cross_domain": "must-via-orchestrator"
+      }
+    }
+  },
   "imports": []
 }

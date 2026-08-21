@@ -1,4 +1,29 @@
 {
-  "mcpServers": {},
+  "$schema": "https://mcporter.dev/config.schema.json",
+  "mcpServers": {
+    "yyc3-skill-hub": {
+      "command": "python",
+      "args": ["/Users/yanyu/YYC-Cube/YYC3-Skills-standard/mcp/yyc3_skill_hub.py"],
+      "env": {
+        "YYC3_AGENT_ID": "xianzhi",
+        "YYC3_AGENT_NAME": "预见·先知",
+        "YYC3_DOMAIN": "S-07",
+        "YYC3_LOG_LEVEL": "AUDIT",
+        "YYC3_CONTRACT_REF": "mcp/yyc3-mcp-contracts.md"
+      },
+      "x-yyc3-contract": {
+        "agent": "预见·先知",
+        "domain": "S-07",
+        "role": "预测预警 MCP（趋势/置信区间）",
+        "tools": [
+          {"name": "forecast_trend", "risk_level": "medium", "confirm_required": "auto"},
+          {"name": "predict_demand", "risk_level": "medium", "confirm_required": "auto"},
+          {"name": "plan_capacity", "risk_level": "low", "confirm_required": "auto"},
+          {"name": "raise_alert", "risk_level": "high", "confirm_required": "once"}
+        ],
+        "cross_domain": "must-via-orchestrator"
+      }
+    }
+  },
   "imports": []
 }

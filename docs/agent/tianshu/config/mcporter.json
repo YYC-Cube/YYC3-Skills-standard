@@ -1,4 +1,29 @@
 {
-  "mcpServers": {},
+  "$schema": "https://mcporter.dev/config.schema.json",
+  "mcpServers": {
+    "yyc3-skill-hub": {
+      "command": "python",
+      "args": ["/Users/yanyu/YYC-Cube/YYC3-Skills-standard/mcp/yyc3_skill_hub.py"],
+      "env": {
+        "YYC3_AGENT_ID": "tianshu",
+        "YYC3_AGENT_NAME": "元启·天枢",
+        "YYC3_DOMAIN": "S-01",
+        "YYC3_LOG_LEVEL": "AUDIT",
+        "YYC3_CONTRACT_REF": "mcp/yyc3-mcp-contracts.md"
+      },
+      "x-yyc3-contract": {
+        "agent": "元启·天枢",
+        "domain": "S-01",
+        "role": "编排调度 MCP（五步法执行引擎）",
+        "tools": [
+          {"name": "orchestrate_five_steps", "risk_level": "high", "confirm_required": "once"},
+          {"name": "dispatch_task", "risk_level": "medium", "confirm_required": "auto"},
+          {"name": "arbitrate_conflict", "risk_level": "high", "confirm_required": "once"},
+          {"name": "escalate_review", "risk_level": "low", "confirm_required": "auto"}
+        ],
+        "cross_domain": "must-via-orchestrator"
+      }
+    }
+  },
   "imports": []
 }

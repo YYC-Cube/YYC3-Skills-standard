@@ -1,4 +1,28 @@
 {
-  "mcpServers": {},
+  "$schema": "https://mcporter.dev/config.schema.json",
+  "mcpServers": {
+    "yyc3-skill-hub": {
+      "command": "python",
+      "args": ["/Users/yanyu/YYC-Cube/YYC3-Skills-standard/mcp/yyc3_skill_hub.py"],
+      "env": {
+        "YYC3_AGENT_ID": "shouhu",
+        "YYC3_AGENT_NAME": "智云·守护",
+        "YYC3_DOMAIN": "S-04",
+        "YYC3_LOG_LEVEL": "AUDIT",
+        "YYC3_CONTRACT_REF": "mcp/yyc3-mcp-contracts.md"
+      },
+      "x-yyc3-contract": {
+        "agent": "智云·守护",
+        "domain": "S-04",
+        "role": "安全审计 MCP（红线扫描/告警）",
+        "tools": [
+          {"name": "scan_content", "risk_level": "low", "confirm_required": "auto"},
+          {"name": "check_permission", "risk_level": "high", "confirm_required": "once"},
+          {"name": "emit_alert", "risk_level": "high", "confirm_required": "once"}
+        ],
+        "cross_domain": "must-via-orchestrator"
+      }
+    }
+  },
   "imports": []
 }

@@ -1,4 +1,28 @@
 {
-  "mcpServers": {},
+  "$schema": "https://mcporter.dev/config.schema.json",
+  "mcpServers": {
+    "yyc3-skill-hub": {
+      "command": "python",
+      "args": ["/Users/yanyu/YYC-Cube/YYC3-Skills-standard/mcp/yyc3_skill_hub.py"],
+      "env": {
+        "YYC3_AGENT_ID": "qianhang",
+        "YYC3_AGENT_NAME": "言启·千行",
+        "YYC3_DOMAIN": "S-02",
+        "YYC3_LOG_LEVEL": "AUDIT",
+        "YYC3_CONTRACT_REF": "mcp/yyc3-mcp-contracts.md"
+      },
+      "x-yyc3-contract": {
+        "agent": "言启·千行",
+        "domain": "S-02",
+        "role": "意图路由 MCP（分类/转译/路由）",
+        "tools": [
+          {"name": "classify_intent", "risk_level": "low", "confirm_required": "auto"},
+          {"name": "translate_requirement", "risk_level": "low", "confirm_required": "auto"},
+          {"name": "route_to_agent", "risk_level": "medium", "confirm_required": "auto"}
+        ],
+        "cross_domain": "must-via-orchestrator"
+      }
+    }
+  },
   "imports": []
 }

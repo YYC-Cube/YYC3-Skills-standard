@@ -1,0 +1,2 @@
+{"trace_id": "ced885a5", "agent": "qianhang", "action": "tools/list", "detail": {"count": 3}}
+{"trace_id": "eae21a29", "agent": "qianhang", "action": "tools/call:ok", "detail": {"tool": "classify_intent", "risk_level": "low", "confirm_required": "auto"}}

@@ -1,0 +1,205 @@
+{
+  "schema": "yyc3-mcp-path-validation/v1",
+  "audit_date": "2026-08-21",
+  "summary": {
+    "agents_configured": 8,
+    "contract_issues": {
+      "P0": 0,
+      "P1": 0
+    },
+    "five_steps": {
+      "total_steps": 20,
+      "passed_steps": 20,
+      "overall_rate": 100.0,
+      "gate_passed": true
+    }
+  },
+  "issues": [],
+  "scenarios": {
+    "S1-跨域经营分析": {
+      "goal": "分析竞品行情节并给出投放优化建议",
+      "steps": [
+        {
+          "tool": "classify_intent",
+          "agent": "qianhang",
+          "agent_name": "言启·千行",
+          "step_type": "goal",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "orchestrate_five_steps",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "decompose",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "dispatch_task",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "dispatch",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "analyze_market",
+          "agent": "wanwu",
+          "agent_name": "语枢·万物",
+          "step_type": "aggregate",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "suggest_optimization",
+          "agent": "wanwu",
+          "agent_name": "语枢·万物",
+          "step_type": "aggregate",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "escalate_review",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "decide",
+          "ok": true,
+          "reasons": []
+        }
+      ],
+      "passed": 6,
+      "total": 6,
+      "rate": 100.0
+    },
+    "S2-预测预警协同": {
+      "goal": "对核心指标趋势预警并上报处置",
+      "steps": [
+        {
+          "tool": "classify_intent",
+          "agent": "qianhang",
+          "agent_name": "言启·千行",
+          "step_type": "goal",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "orchestrate_five_steps",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "decompose",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "dispatch_task",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "dispatch",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "forecast_trend",
+          "agent": "xianzhi",
+          "agent_name": "预见·先知",
+          "step_type": "aggregate",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "raise_alert",
+          "agent": "xianzhi",
+          "agent_name": "预见·先知",
+          "step_type": "aggregate",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "emit_alert",
+          "agent": "shouhu",
+          "agent_name": "智云·守护",
+          "step_type": "aggregate",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "arbitrate_conflict",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "decide",
+          "ok": true,
+          "reasons": []
+        }
+      ],
+      "passed": 7,
+      "total": 7,
+      "rate": 100.0
+    },
+    "S3-质量门禁交付": {
+      "goal": "交付物通过质量评测与合规扫描后放行",
+      "steps": [
+        {
+          "tool": "translate_requirement",
+          "agent": "qianhang",
+          "agent_name": "言启·千行",
+          "step_type": "goal",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "orchestrate_five_steps",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "decompose",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "dispatch_task",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "dispatch",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "evaluate_quality",
+          "agent": "zongshi",
+          "agent_name": "格物·宗师",
+          "step_type": "aggregate",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "scan_content",
+          "agent": "shouhu",
+          "agent_name": "智云·守护",
+          "step_type": "aggregate",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "gate_release",
+          "agent": "zongshi",
+          "agent_name": "格物·宗师",
+          "step_type": "aggregate",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "tool": "dispatch_task",
+          "agent": "tianshu",
+          "agent_name": "元启·天枢",
+          "step_type": "decide",
+          "ok": true,
+          "reasons": []
+        }
+      ],
+      "passed": 7,
+      "total": 7,
+      "rate": 100.0
+    }
+  },
+  "overall_gate": true
+}

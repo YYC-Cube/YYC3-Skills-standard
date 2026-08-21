@@ -1,4 +1,29 @@
 {
-  "mcpServers": {},
+  "$schema": "https://mcporter.dev/config.schema.json",
+  "mcpServers": {
+    "yyc3-skill-hub": {
+      "command": "python",
+      "args": ["/Users/yanyu/YYC-Cube/YYC3-Skills-standard/mcp/yyc3_skill_hub.py"],
+      "env": {
+        "YYC3_AGENT_ID": "wanwu",
+        "YYC3_AGENT_NAME": "语枢·万物",
+        "YYC3_DOMAIN": "S-06",
+        "YYC3_LOG_LEVEL": "AUDIT",
+        "YYC3_CONTRACT_REF": "mcp/yyc3-mcp-contracts.md"
+      },
+      "x-yyc3-contract": {
+        "agent": "语枢·万物",
+        "domain": "S-06",
+        "role": "经营分析 MCP（数据洞察/来源标注）",
+        "tools": [
+          {"name": "analyze_market", "risk_level": "medium", "confirm_required": "auto"},
+          {"name": "diagnose_process", "risk_level": "low", "confirm_required": "auto"},
+          {"name": "analyze_root_cause", "risk_level": "low", "confirm_required": "auto"},
+          {"name": "suggest_optimization", "risk_level": "low", "confirm_required": "auto"}
+        ],
+        "cross_domain": "must-via-orchestrator"
+      }
+    }
+  },
   "imports": []
 }

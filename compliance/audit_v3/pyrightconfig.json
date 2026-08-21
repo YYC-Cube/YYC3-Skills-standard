@@ -1,0 +1,9 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "tests",
+      "extraPaths": ["."]
+    }
+  ],
+  "typeCheckingMode": "standard"
+}

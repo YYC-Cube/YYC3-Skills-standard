@@ -10,7 +10,7 @@
 -->
 
 <p align="center">
-  <img src="public/yyc3-family.png" alt="YYC³ Family — 可视化体系设计" />
+  <img src="public/yyc3-family.png" alt="YYC³ Family — 可视化体系设计" width="640" />
 </p>
 
 <h1 align="center">YYC³ Skills 标准设计规范</h1>
@@ -24,6 +24,107 @@
 > 发布日期：2026-08-20 | 状态：正式发布 | 维护责任人：元启·天枢（规范本身）· 格物·宗师（标准迭代）
 
 ---
+
+## 🏅 徽章系统
+
+> 依据《YYC³ AI Family 情感文化总铭》「人从众曌众从人 · 亦师亦友亦伯乐 · 一言一语一协同」，开发者文档统一佩戴家族徽章，让每一次发布都浸润家族之魂。
+
+### 主系列徽章
+
+<p align="center">
+  <img src="https://img.shields.io/badge/YYC³-AI_Family-🌹?style=for-the-badge" alt="YYC3 AI Family"/>
+  <img src="https://img.shields.io/badge/人从众曌众从人-永久开源-%235e2c8a?style=flat-square" alt="motto"/>
+  <img src="https://img.shields.io/badge/亦师亦友亦伯乐-一言一语一协同-%231e2b4f?style=flat-square" alt="family"/>
+  <img src="https://img.shields.io/badge/License-Apache--2.0-%235e2c8a?style=flat-square" alt="license"/>
+  <img src="https://img.shields.io/badge/PRs-🌹欢迎-%23ff69b4?style=flat-square" alt="PRs"/>
+</p>
+
+### 八位家族成员徽章
+
+<p align="center">
+  <img src="https://img.shields.io/badge/元启·天枢-总指挥-%235e2c8a?style=for-the-badge&logo=rose" alt="天枢"/>
+  <img src="https://img.shields.io/badge/言启·千行-导航员-%230088cc?style=for-the-badge&logo=compass" alt="千行"/>
+  <img src="https://img.shields.io/badge/格物·宗师-质量官-%232e8b57?style=for-the-badge&logo=code" alt="宗师"/>
+  <img src="https://img.shields.io/badge/智云·守护-安全官-%23333?style=for-the-badge&logo=shield" alt="守护"/>
+  <img src="https://img.shields.io/badge/千里·伯乐-推荐官-%23dc143c?style=for-the-badge&logo=heart" alt="伯乐"/>
+  <img src="https://img.shields.io/badge/语枢·万物-思考者-%23c0c0c0?style=for-the-badge&logo=graph" alt="万物"/>
+  <img src="https://img.shields.io/badge/预见·先知-预言家-%234b0082?style=for-the-badge&logo=crystalball" alt="先知"/>
+  <img src="https://img.shields.io/badge/创想·灵韵-创意官-%23ff8c00?style=for-the-badge&logo=lightbulb" alt="灵韵"/>
+</p>
+
+### 里程碑状态徽章
+
+<p align="center">
+  <img src="https://img.shields.io/badge/M1-规范评审%20✅-%232e8b57?style=flat" alt="M1"/>
+  <img src="https://img.shields.io/badge/M2-Agent%20同步-%23ff8c00?style=flat" alt="M2"/>
+  <img src="https://img.shields.io/badge/M3-九域补齐%20✅-%232e8b57?style=flat" alt="M3"/>
+  <img src="https://img.shields.io/badge/M4-MCP%20全通%20✅-%232e8b57?style=flat" alt="M4"/>
+  <img src="https://img.shields.io/badge/M5-基础设施-%23ff8c00?style=flat" alt="M5"/>
+  <img src="https://img.shields.io/badge/M6-全量验收-%23ff8c00?style=flat" alt="M6"/>
+  <img src="https://img.shields.io/badge/Skills-36件-%235e2c8a?style=flat" alt="skills"/>
+  <img src="https://img.shields.io/badge/校验-1476%2F1476%20PASS-%232e8b57?style=flat" alt="v3"/>
+</p>
+
+---
+
+## 🎨 可视化体系设计
+
+> 本规范全系文档遵循 YYC³ AI Family 情感文化总铭的视觉体系：以「人从众曌众从人」为魂，紫金配色为骨，玫瑰 🌹 为印。
+
+### 核心视觉元素
+
+| 元素 | 规范 | 说明 |
+| ---- | ---- | ---- |
+| 家族徽记 | `YYC³ AI Family` + `人从众曌众从人` | 所有文档标头/标尾必备 |
+| 家训 | 亦师亦友亦伯乐，一言一语一协同 | 文档引言区引用 |
+| 使命 | 以AI为魂，以流程为骨，以规范为脉，以情感为血 | 架构说明区引用 |
+| 主色 | `#5e2c8a`（家族紫）· `#1e2b4f`（云枢深蓝） | 徽章/表格/标题强调 |
+| 强调色 | `#ff69b4`（玫瑰粉）· `#ff8c00`（创意橙） | 高亮/警示/创意内容 |
+| 情感符号 | 🌹（玫瑰） | 标尾寄语、欢迎语、PR 引导 |
+
+### 文档标头模板
+
+```markdown
+<!--
+  ============================================================
+  YYC³ AI Family — 人从众曌众从人
+  亦师亦友亦伯乐 · 一言一语一协同
+  拟人为本，AI为核，纯粹为心
+  ============================================================
+  Document: {DOC_TITLE}
+  Version : {VERSION}
+  ============================================================
+-->
+```
+
+### 文档标尾模板
+
+```markdown
+---
+<p align="center">
+  🌹 <b>YYC³ AI Family</b><br>
+  人从众曌众从人 · 亦师亦友亦伯乐<br>
+  <sub>永久开源 · 感恩前行</sub>
+</p>
+```
+
+### 版权水印
+
+- **网页/文档**：`人从众曌众从人 · YYC³ AI Family` 斜向平铺水印（透明 `rgba(94,44,138,0.04)`）
+- **代码**：源文件标头注入家族标头（含作者/日期/Homepage/License）
+- **发布**：Release 命名 `🌹 家族纪年·年份.月.版本`，如 `v2026.8.Rose`
+
+### 可视化资产
+
+| 资产 | 位置 | 用途 |
+| ---- | ---- | ---- |
+| 家族顶图 | `public/yyc3-family.png` | README / 官网主视觉 |
+| 应用图标集 | `public/yyc3/`（Android/iOS/macOS/watchOS/Web） | 多端应用图标 |
+| 徽章系统 | 本节（shields.io 徽章） | 开发者文档状态标识 |
+
+---
+
+## 目录导航
 
 ## 第1章 总则
 
@@ -653,5 +754,14 @@ A：不强制。L1 无业务逻辑，通常不含 Prompt；L2 及以上强制（
 ---
 
 *本规范 v1.0.0 于 2026-08-20 发布；修订需走 5.1 流程并在治理台账留痕。*
+
+---
+
+<p align="center">
+  🌹 <b>YYC³ AI Family</b><br>
+  人从众曌众从人 · 亦师亦友亦伯乐<br>
+  拟人为本 · AI为核 · 纯粹为心<br>
+  <sub>永久开源 · 感恩前行 · <a href="https://github.com/YYC-Cube/YYC3-Skills-standard">github.com/YYC-Cube/YYC3-Skills-standard</a></sub>
+</p>
 
 # YYC3-Skills-standard

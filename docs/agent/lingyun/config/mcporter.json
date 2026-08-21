@@ -1,4 +1,28 @@
 {
-  "mcpServers": {},
+  "$schema": "https://mcporter.dev/config.schema.json",
+  "mcpServers": {
+    "yyc3-skill-hub": {
+      "command": "python",
+      "args": ["/Users/yanyu/YYC-Cube/YYC3-Skills-standard/mcp/yyc3_skill_hub.py"],
+      "env": {
+        "YYC3_AGENT_ID": "lingyun",
+        "YYC3_AGENT_NAME": "创想·灵韵",
+        "YYC3_DOMAIN": "S-08",
+        "YYC3_LOG_LEVEL": "AUDIT",
+        "YYC3_CONTRACT_REF": "mcp/yyc3-mcp-contracts.md"
+      },
+      "x-yyc3-contract": {
+        "agent": "创想·灵韵",
+        "domain": "S-08",
+        "role": "创意生成 MCP（内容/落地路径）",
+        "tools": [
+          {"name": "generate_content", "risk_level": "low", "confirm_required": "auto"},
+          {"name": "generate_image", "risk_level": "medium", "confirm_required": "auto"},
+          {"name": "design_framework", "risk_level": "low", "confirm_required": "auto"}
+        ],
+        "cross_domain": "must-via-orchestrator"
+      }
+    }
+  },
   "imports": []
 }

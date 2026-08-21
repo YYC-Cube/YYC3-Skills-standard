@@ -1,0 +1,726 @@
+{
+  "report_date": "2026-08-21T08:36:27",
+  "migration": {
+    "total": 22,
+    "success": 22,
+    "already_migrated": 0,
+    "failed": 0,
+    "details": [
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-00-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "usage-examples",
+          "maintenance",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-00-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-00-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-00-002"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-00-003/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-00-003"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-01-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-01-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-01-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-01-002"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-01-003/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-01-003"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-02-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-02-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-02-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-02-002"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-02-003/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-02-003"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-03-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-03-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-03-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-03-002"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-04-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-04-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-04-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-04-002"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-04-003/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-04-003"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-05-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-05-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-05-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-05-002"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-06-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-06-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-06-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-06-002"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-07-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-07-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-07-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-07-002"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-08-001/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-08-001"
+      },
+      {
+        "skill_path": "/Users/yanyu/YYC-Cube/YYC3-Skills-standard/skills/S-08-002/SKILL.md",
+        "success": true,
+        "already_migrated": false,
+        "inserted": [
+          "maintenance",
+          "usage-examples",
+          "evaluation-metrics",
+          "exception-handling",
+          "output-spec",
+          "processing-logic",
+          "input-definition"
+        ],
+        "skipped": [],
+        "error": null,
+        "skill_id": "S-08-002"
+      }
+    ]
+  },
+  "verification": [
+    {
+      "skill_id": "S-00-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "maintenance",
+        "usage-examples"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-00-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-00-003",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-01-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-01-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-01-003",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-02-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-02-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-02-003",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-03-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-03-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-04-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-04-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-04-003",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-05-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-05-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-06-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-06-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-07-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-07-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-08-001",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    },
+    {
+      "skill_id": "S-08-002",
+      "anchors_ok": true,
+      "found": [
+        "input-definition",
+        "processing-logic",
+        "output-spec",
+        "exception-handling",
+        "evaluation-metrics",
+        "usage-examples",
+        "maintenance"
+      ],
+      "missing": [],
+      "unknown": []
+    }
+  ],
+  "summary": {
+    "total_skills": 22,
+    "migration_success": 22,
+    "already_migrated": 0,
+    "migration_failed": 0,
+    "verification_all_ok": true,
+    "total_anchors_inserted": 154,
+    "total_anchors_skipped": 0
+  }
+}
